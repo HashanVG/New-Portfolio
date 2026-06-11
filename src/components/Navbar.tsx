@@ -17,9 +17,9 @@ export default function Navbar() {
         <a href="#contact" className="hover:opacity-60 transition-opacity">Contact</a>
       </div>
 
-      <button className="bg-white text-black text-[10px] uppercase tracking-widest px-6 py-2 rounded-full font-semibold hover:bg-opacity-90 transition-all">
+      <a href="#contact" className="bg-white text-black text-[10px] uppercase tracking-widest px-6 py-2 rounded-full font-semibold hover:bg-opacity-90 transition-all text-center">
         Hire Me
-      </button>
+      </a>
       
       <button className="md:hidden text-white">
         <Menu size={24} />

@@ -1,4 +1,5 @@
-import { motion } from 'framer-motion';
+import { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowDown } from 'lucide-react';
 
 interface HeroProps {
@@ -6,6 +7,22 @@ interface HeroProps {
 }
 
 export default function Hero({ portraitUrl }: HeroProps) {
+  const [titleIndex, setTitleIndex] = useState(0);
+  const titles = [
+    "Web Developer",
+    "Mobile App Developer",
+    "Standalone Application Developer",
+    "AI Project Developer",
+    "Multimedia Designer"
+  ];
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setTitleIndex((prev) => (prev + 1) % titles.length);
+    }, 3000);
+    return () => clearInterval(interval);
+  }, []);
+
   return (
     <section className="relative h-screen w-full flex flex-col justify-center items-center overflow-hidden bg-white">
       {/* Background Text */}
@@ -29,8 +46,21 @@ export default function Hero({ portraitUrl }: HeroProps) {
         {/* Left Column */}
         <div className="md:w-1/3 mb-12 md:mb-0">
           <div className="space-y-1">
-            <p className="text-sm uppercase tracking-widest text-brand-dark-gray">Freelance</p>
-            <p className="text-xl font-medium">Designer & Developer</p>
+            <p className="text-sm uppercase tracking-widest text-brand-dark-gray">I am</p>
+            <div className="h-8 relative overflow-hidden w-full perspective-[1000px]">
+              <AnimatePresence>
+                <motion.p
+                  key={titleIndex}
+                  initial={{ opacity: 0, rotateX: -90, y: 20, filter: "blur(4px)" }}
+                  animate={{ opacity: 1, rotateX: 0, y: 0, filter: "blur(0px)" }}
+                  exit={{ opacity: 0, rotateX: 90, y: -20, filter: "blur(4px)" }}
+                  transition={{ duration: 0.6, ease: "easeInOut" }}
+                  className="text-xl font-medium absolute top-0 left-0 whitespace-nowrap origin-center"
+                >
+                  {titles[titleIndex]}
+                </motion.p>
+              </AnimatePresence>
+            </div>
           </div>
         </div>
 

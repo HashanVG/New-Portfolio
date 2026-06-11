@@ -107,7 +107,6 @@ export default function App() {
           <div className="relative z-10 bg-white">
             <About />
             <Works />
-            <div className="h-32"></div> {/* Spacing */}
             <Process />
             <div className="h-32"></div> {/* Spacing */}
             <Footer />
