@@ -16,16 +16,29 @@ export default function Footer() {
                 </h2>
               </div>
               
-              <button className="bg-brand-black text-white px-12 py-5 rounded-full uppercase text-xs tracking-widest font-semibold hover:scale-105 transition-transform">
+              <a 
+                href="https://wa.me/94710497858"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-brand-black text-white px-12 py-5 rounded-full uppercase text-xs tracking-widest font-semibold hover:scale-105 transition-transform inline-block text-center"
+              >
                 Send me a message
-              </button>
+              </a>
            </div>
         </div>
 
-        <div className="flex flex-col gap-12">
-           <h1 className="text-[15vw] font-display leading-[0.8] tracking-tighter uppercase whitespace-nowrap overflow-hidden">
-              HASHAN
-           </h1>
+        <div className="flex flex-col gap-12 overflow-hidden w-full">
+           <div className="w-full overflow-hidden whitespace-nowrap">
+              <motion.div
+                animate={{ x: ["-100%", "300%"] }}
+                transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
+                className="inline-block"
+              >
+                <h1 className="text-[15vw] font-display leading-[0.8] tracking-tighter uppercase">
+                   HASHAN
+                </h1>
+              </motion.div>
+           </div>
            
            <div className="flex flex-col md:flex-row justify-between items-end md:items-center pt-8 border-t border-brand-black/10 gap-8">
               <p className="text-[10px] uppercase tracking-widest text-brand-dark-gray">
